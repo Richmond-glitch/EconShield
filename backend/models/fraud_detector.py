@@ -1,10 +1,13 @@
 from __future__ import annotations
-import numpy as np
-import pandas as pd
+
+import warnings
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any
-import warnings
+from typing import Any, cast
+
+import numpy as np
+import pandas as pd
+
 warnings.filterwarnings("ignore")
 
 class RiskLevel(str, Enum):
@@ -23,7 +26,7 @@ class FraudAlert:
     confidence: float
     recommended_action: str
 
-SMUGGLING_ROUTES: dict[frozenset, tuple[float, str]] = {
+SMUGGLING_ROUTES: dict[frozenset[str], tuple[float, str]] = {
     frozenset(["GH","CN","AE"]): (0.72, "Value triangulation via Dubai"),
     frozenset(["GH","NG","CN"]): (0.65, "Re-export under-invoicing via Nigeria"),
     frozenset(["GH","BJ","EU"]): (0.58, "Mis-classification via Benin"),
@@ -44,16 +47,19 @@ HS_BENCHMARKS: dict[str, tuple[float, float]] = {
 
 class CustomsFraudDetector:
     def __init__(self) -> None:
-        from sklearn.ensemble import IsolationForest
-        from sklearn.preprocessing import StandardScaler
-        self.scaler = StandardScaler()
-        self.model  = IsolationForest(
+        from sklearn.ensemble import IsolationForest as SklearnIsolationForest
+        from sklearn.preprocessing import StandardScaler as SklearnStandardScaler
+
+        scaler_cls = cast(Any, SklearnStandardScaler)
+        isolation_forest_cls = cast(Any, SklearnIsolationForest)
+        self.scaler: Any = scaler_cls()
+        self.model: Any = isolation_forest_cls(
             n_estimators=200,
             contamination=0.08,
             max_features=0.8,
             random_state=42,
         )
-        self._fitted = False
+        self._fitted: bool = False
 
     def _features(self, df: pd.DataFrame) -> np.ndarray:
         f = pd.DataFrame(index=df.index)
@@ -68,14 +74,14 @@ class CustomsFraudDetector:
         f["value_deviation"]   = df.get("value_deviation_ratio", pd.Series(1.0, index=df.index))
         return f.fillna(0).values
 
-    def fit(self, declarations: pd.DataFrame) -> "CustomsFraudDetector":
+    def fit(self, declarations: pd.DataFrame) -> CustomsFraudDetector:
         X = self._features(declarations)
         self.scaler.fit(X)
         self.model.fit(self.scaler.transform(X))
         self._fitted = True
         return self
 
-    def fit_synthetic(self, n: int = 6000) -> "CustomsFraudDetector":
+    def fit_synthetic(self, n: int = 6000) -> CustomsFraudDetector:
         rng = np.random.default_rng(42)
         data = {
             "declared_value_usd":    rng.lognormal(10, 2, n),
@@ -157,7 +163,7 @@ class CustomsFraudDetector:
             recommended_action=action,
         )
 
-    def batch_score(self, declarations: list[dict]) -> list[FraudAlert]:
+    def batch_score(self, declarations: list[dict[str, Any]]) -> list[FraudAlert]:
         return [self.score(d) for d in declarations]
 
 _detector_instance: CustomsFraudDetector | None = None

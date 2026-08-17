@@ -1,2 +1,2 @@
-from . import fraud, labour, health
-__all__ = ["fraud", "labour", "health"]
+from . import fraud, labour, health, auth
+__all__ = ["fraud", "labour", "health", "auth"]

@@ -1,6 +1,9 @@
 from __future__ import annotations
-import numpy as np
+
 from dataclasses import dataclass
+from typing import TypedDict
+
+import numpy as np
 
 @dataclass
 class LabourForecast:
@@ -16,7 +19,14 @@ class LabourForecast:
     emerging_roles: list[str]
     interpretation: str
 
-SECTOR_PROFILES: dict[str, dict] = {
+class SectorProfile(TypedDict):
+    base_growth: float
+    automation_risk: float
+    skills_gap: list[str]
+    emerging_roles: list[str]
+
+
+SECTOR_PROFILES: dict[str, SectorProfile] = {
     "Technology & ICT":        {"base_growth":0.12,"automation_risk":0.15,"skills_gap":["Cloud Architecture","Cybersecurity","AI/ML Engineering","Data Engineering"],"emerging_roles":["AI Governance Officer","Prompt Engineer","Digital Twin Analyst"]},
     "Financial Services":      {"base_growth":0.04,"automation_risk":0.38,"skills_gap":["RegTech Compliance","Quantitative Analysis","Digital Payments","AML Analytics"],"emerging_roles":["Open Banking Developer","ESG Risk Analyst","Crypto Compliance Officer"]},
     "Agriculture & Agri-tech": {"base_growth":0.03,"automation_risk":0.55,"skills_gap":["Precision Agriculture","Supply Chain Logistics","Cold-Chain Management","AgriData Analysis"],"emerging_roles":["Drone Fleet Operator","AgriData Scientist","Carbon Credit Auditor"]},

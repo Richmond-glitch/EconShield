@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
-from typing import Optional
-from models.labour_forecaster import get_forecaster, SECTOR_PROFILES
+
+from models.labour_forecaster import SECTOR_PROFILES, get_forecaster
 
 router = APIRouter()
 
@@ -19,7 +19,7 @@ GHANA_BASELINE_2023 = {
 }
 
 class ForecastRequest(BaseModel):
-    employment_by_sector: Optional[dict[str, int]] = Field(default=None)
+    employment_by_sector: dict[str, int] | None = Field(default=None)
     gdp_growth_rate: float = Field(default=0.048, ge=0, le=0.30)
     digitisation_index: float = Field(default=0.38, ge=0, le=1.0)
 

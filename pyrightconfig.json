@@ -1,0 +1,21 @@
+{
+  "venvPath": "backend",
+  "venv": "venv",
+  "extraPaths": ["backend"],
+  "include": ["backend"],
+  "exclude": ["backend/alembic"],
+  "typeCheckingMode": "basic",
+  "reportMissingTypeStubs": "none",
+  "reportUnsortedImports": "none",
+  "reportCallInDefaultInitializer": "none",
+  "reportAny": "none",
+  "reportImplicitStringConcatenation": "none",
+  "reportUnknownVariableType": "none",
+  "reportUnknownMemberType": "none",
+  "reportUnknownArgumentType": "none",
+  "reportUnknownParameterType": "none",
+  "reportMissingTypeArgument": "none",
+  "reportUntypedBaseClass": "none",
+  "reportUnannotatedClassAttribute": "none",
+  "reportDeprecated": "none"
+}

@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EconShield - Ghana Economic Intelligence Platform</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app">
+
+
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-row">
+      <div class="brand-icon">ES</div>
+      <span class="brand-name">EconShield</span>
+    </div>
+    <div class="brand-sub">Ghana / Economic Intelligence</div>
+  </div>
+
+  <div class="sidebar-nav">
+    <div class="nav-label">Account</div>
+    <button class="nav-item active" data-panel="register" onclick="go('register',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      Register
+    </button>
+    <button class="nav-item" data-panel="login" onclick="go('login',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Login
+    </button>
+
+    <div class="nav-label">Overview</div>
+    <button class="nav-item" data-panel="dashboard" onclick="go('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </button>
+
+    <div class="nav-label">Revenue Protection</div>
+    <button class="nav-item" data-panel="scanner" onclick="go('scanner',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Fraud Scanner
+    </button>
+    <button class="nav-item" data-panel="alerts" onclick="go('alerts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Live Alerts
+    </button>
+    <button class="nav-item" data-panel="routes" onclick="go('routes',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Smuggling Routes
+    </button>
+
+    <div class="nav-label">Labour Intelligence</div>
+    <button class="nav-item" data-panel="labour" onclick="go('labour',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      Job Forecaster
+    </button>
+    <button class="nav-item" data-panel="skills" onclick="go('skills',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Skills Gap
+    </button>
+
+    <div class="nav-label">ECONSHIELD INTELLIGENCE</div>
+    <button class="nav-item" data-panel="api" onclick="go('api',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      API Reference
+    </button>
+
+    <div class="nav-label">Profile</div>
+    <button class="nav-item" data-panel="settings" onclick="go('settings',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6 1.65 1.65 0 0 0-.33 1.82V22a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 8.6 20a1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-.6-1 1.65 1.65 0 0 0-1.82-.33H2a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4 8.6a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.6 4.6a1.65 1.65 0 0 0 1-.6A1.65 1.65 0 0 0 9.91 2H14a2 2 0 0 1 0 4h.09A1.65 1.65 0 0 0 16 4.6a1.65 1.65 0 0 0 1.82.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 8.6a1.65 1.65 0 0 0 .6 1 1.65 1.65 0 0 0 1.82.33H22a2 2 0 0 1 0 4h-.09A1.65 1.65 0 0 0 20 15z"/></svg>
+      Account Settings
+    </button>
+  </div>
+
+
+  <div class="sidebar-foot">
+    <div class="user-chip">
+      <div class="user-avatar" id="user-avatar">ES</div>
+      <div>
+        <div id="sidebar-user-name">Guest</div>
+        <div id="sidebar-user-email">Register to continue</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm sidebar-logout" onclick="logout()">Sign Out</button>
+    <br>
+     GRA / MoF Ghana
+    <div class="api-status">
+      <div class="dot" id="api-dot"></div>
+      <span id="api-status-text">Connecting to API...</span>
+    </div>
+  </div>
+</nav>
+
+
+<div class="main">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1 id="topbar-title">Command Dashboard</h1>
+      <p>Ghana Revenue Authority / Ministry of Finance / Real-time AI Intelligence</p>
+    </div>
+    <div class="topbar-right">
+      <div class="live-badge">
+        <div class="dot online"></div> AI ENGINE LIVE
+      </div>
+      <button class="btn btn-ghost btn-sm topbar-account" onclick="goById('settings')">Account</button>
+      <span style="font-size:11px;color:var(--ink-3)" id="clock"></span>
+    </div>
+  </div>
+
+
+  <div class="panel" id="panel-dashboard">
+    <div class="section-hd">
+      <h2>National Economic Intelligence Dashboard</h2>
+      <p>Real data from GRA / GSS / World Bank / UN COMTRADE - Ghana 2023/2024</p>
+    </div>
+
+    <div class="callout red">
+      <strong>Revenue Alert:</strong> In 2024, Ghana recorded GHS 204B in imports but only GHS 85B was declared taxable - 
+      a GHS 119B under-declaration gap. A sample audit of the top-50 importers found GHS 31B in under-declared value 
+      representing GHS 9B in lost import taxes. <em>Source: Business & Financial Times / MoF Ghana, 2025.</em>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card red">
+        <div class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          GRA Annual Revenue Loss
+        </div>
+        <div class="stat-value">$3B</div>
+        <div class="stat-meta">30% of GRA's potential collections</div>
+        <div class="stat-source">Source: GhanaWeb / GRA, April 2025</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Customs Fraud Loss (World Bank)
+        </div>
+        <div class="stat-value">$515M</div>
+        <div class="stat-meta">Under-invoicing & port malpractice</div>
+        <div class="stat-source">Source: World Bank Report, 2023</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+          2024 Revenue Deficit (H1)
+        </div>
+        <div class="stat-value">GHS 1.6B</div>
+        <div class="stat-meta">H1 2025 - under-declaration & smuggling</div>
+        <div class="stat-source">Source: Ministry of Finance, July 2025</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Ghana Total Imports 2024
+        </div>
+        <div class="stat-value">$18.2B</div>
+        <div class="stat-meta">Up from $16.4B in 2023</div>
+        <div class="stat-source">Source: UN COMTRADE / TradeInt 2024</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="stat-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Total Labour Force 2023
+        </div>
+        <div class="stat-value">13.9M</div>
+        <div class="stat-meta">80.1% in informal sector</div>
+        <div class="stat-source">Source: GSS AHIES Q3 2023 / ILO</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Ghana Imports by HS Chapter (2023, $B)
+        </div>
+        <div class="chart-wrap"><canvas id="importChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Ghana Employment by Sector (2023)
+        </div>
+        <div class="chart-wrap"><canvas id="empChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+        High-Risk Declarations - Live Feed (AI-Scored)
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Declaration ID</th><th>Importer</th><th>HS Code</th><th>Route</th><th>Declared Value</th><th>Risk Score</th><th>Level</th><th>Est. Loss (USD)</th><th>Action</th></tr></thead>
+          <tbody id="dash-alerts"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="panel" id="panel-scanner">
+    <div class="section-hd">
+      <h2>Customs Fraud & Smuggling Scanner</h2>
+      <p>AI risk scoring via Isolation Forest + 4-layer rule engine - calls live Python backend at <code style="background:var(--surface);padding:1px 5px;border-radius:3px;font-size:11px">POST /api/fraud/score</code></p>
+    </div>
+
+    <div class="callout">
+      <strong>Note as a Citizen:</strong> Submit a customs declaration. This system runs an Isolation Forest ML model 
+      (trained on 6,000 synthetic declarations with real fraud patterns injected) combined with 4 rule layers: 
+      HS value benchmarks, known Ghana smuggling routes, new-importer large-shipment detection, and peer-median deviation. 
+      Result is a 0-100 risk score with anomaly explanation.
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Declaration Input
+        </div>
+
+        <div class="form-grid" style="margin-bottom:12px">
+          <div class="form-group">
+            <label class="form-label">Declaration ID</label>
+            <input type="text" id="f-id" value="DEC-2025-04471"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">HS Code</label>
+            <select id="f-hs">
+              <option value="27">27 - Mineral Fuels & Oils ($5.28B - Ghana #1 import)</option>
+              <option value="84">84 - Nuclear Reactors & Machinery ($1.55B)</option>
+              <option value="87">87 - Vehicles & Accessories ($1.21B)</option>
+              <option value="85" selected>85 - Electronics & Equipment ($1.53B 2024)</option>
+              <option value="39">39 - Plastics & Articles</option>
+              <option value="61">61 - Apparel, Knitted</option>
+              <option value="71">71 - Precious Metals & Gems</option>
+              <option value="30">30 - Pharmaceuticals</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Declared Value (USD)</label>
+            <span class="form-hint">China->Ghana avg HS85: $3.07B total in 2023</span>
+            <input type="number" id="f-value" value="8500" min="1"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Weight (kg)</label>
+            <input type="number" id="f-weight" value="2200" min="0.01"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Duty Rate (%)</label>
+            <span class="form-hint">Ghana MFN avg: 12.1% (15.8% agri)</span>
+            <input type="number" id="f-duty" value="15" min="0" max="100"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Importer Age (days)</label>
+            <input type="number" id="f-age" value="45" min="1"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Value vs Peer Median (ratio)</label>
+            <span class="form-hint">1.0 = normal; 0.25 = declared 75% below peers</span>
+            <input type="number" id="f-dev" value="0.25" step="0.01" min="0.01"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transit Countries (count)</label>
+            <input type="number" id="f-transit" value="3" min="0"/>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Route (comma-separated ISO codes)</label>
+          <span class="form-hint">Known Ghana corridors: GH->CN->AE (Dubai triangulation), GH->NG->CN, GH->BJ->EU</span>
+          <input type="text" id="f-route" value="GH, CN, AE"/>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="scan-btn" onclick="runScan()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            Scan
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="loadDemo('high')">High-Risk Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadDemo('low')">Low-Risk Demo</button>
+          <button class="btn btn-ghost btn-sm" onclick="loadDemo('transit')">Transit Fraud Demo</button>
+        </div>
+
+        <div id="fraud-result" class="result-box">
+          <div class="result-score-wrap">
+            <div>
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--ink-3);margin-bottom:4px">Risk Score / 100</div>
+              <div class="big-score" id="r-score">-</div>
+            </div>
+            <div style="flex:1">
+              <div style="margin-bottom:8px"><span class="badge" id="r-level">-</span></div>
+              <div style="font-size:11px;color:var(--ink-3)">Confidence: <strong id="r-conf">-</strong></div>
+              <div style="font-size:11px;color:var(--ink-3)">Est. Revenue Loss: <strong id="r-loss" style="color:var(--red)">-</strong></div>
+              <div style="font-size:11px;color:var(--ink-3)">API: <span class="mono" id="r-source" style="font-size:10px">-</span></div>
+            </div>
+          </div>
+          <div class="action-box">
+            <div class="action-label">Recommended Action</div>
+            <div class="action-text" id="r-action">-</div>
+          </div>
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--ink-3);margin-bottom:6px">Anomalies Detected by AI</div>
+          <ul class="anomaly-list" id="r-anomalies"></ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            ML Model Parameters
+          </div>
+          <table style="width:100%;font-size:11.5px">
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Algorithm</td><td style="text-align:right;font-weight:600">Isolation Forest</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Estimators</td><td style="text-align:right;font-weight:600">200</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Contamination</td><td style="text-align:right;font-weight:600">8% (fraud rate est.)</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Score blend</td><td style="text-align:right;font-weight:600">55% ML / 45% rules</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Rule layers</td><td style="text-align:right;font-weight:600">4 (HS / route / importer / peer)</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">CRITICAL threshold</td><td style="text-align:right;font-weight:600">>= 80</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">HIGH threshold</td><td style="text-align:right;font-weight:600">>= 60</td></tr>
+            <tr><td style="padding:5px 0;color:var(--ink-3)">Training samples</td><td style="text-align:right;font-weight:600">6,000 synthetic</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Ghana Context - HS 85 Electronics
+          </div>
+          <div style="font-size:11.5px;color:var(--ink-2);line-height:1.8">
+            <div>2024 imports: <strong>$1.53B</strong> (4th largest category)</div>
+            <div>Top origin: <strong>China ($1.04B)</strong></div>
+            <div>Hong Kong: <strong>$128M</strong></div>
+            <div>India: <strong>$49.5M</strong></div>
+            <div>GRA duty rate: <strong>20% consumer goods</strong></div>
+            <div style="margin-top:6px;font-size:10.5px;color:var(--ink-3)">Source: OEC World / UN COMTRADE 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==== ALERTS ==== -->
+  <div class="panel" id="panel-alerts">
+    <div class="section-hd">
+      <h2>Live Alert Feed</h2>
+      <p>Real-time batch-scored declarations - API returns results ordered by risk score descending</p>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div class="card-title" style="margin-bottom:0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+          Active Alerts - Batch API Response
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="refreshAlerts()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          Re-score via API
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>Declaration</th><th>Importer</th><th>Route</th><th>Declared (USD)</th><th>Risk</th><th>Level</th><th>Est. Loss</th><th>Anomalies</th><th>Status</th></tr></thead>
+          <tbody id="alerts-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==== SMUGGLING ROUTES ==== -->
+  <div class="panel" id="panel-routes">
+    <div class="section-hd">
+      <h2>Ghana Smuggling Route Intelligence</h2>
+      <p>Known corridors flagged by GRA, FABAG, World Bank - hardcoded in the ML rule engine</p>
+    </div>
+
+    <div class="callout red">
+      <strong>GRA Enforcement Note (Feb 2026):</strong> 18 articulated trucks declared as goods in transit to Niger were 
+      intercepted at Akanu and Aflao border posts - a transit diversion scheme implicating GRA Customs officials. 
+      Container volumes at Tema Port dropped from 2,000/month to ~1,000 as importers reroute through Togolese ports.
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card red"><div class="stat-label">Critical Corridors</div><div class="stat-value">5</div><div class="stat-meta">In ML rule engine</div></div>
+      <div class="stat-card amber"><div class="stat-label">Containers Lost (est.)</div><div class="stat-value">300K+</div><div class="stat-meta">Annually via smuggling (FABAG)</div></div>
+      <div class="stat-card red"><div class="stat-label">Coca-Cola Loss/Month</div><div class="stat-value">$700K</div><div class="stat-meta">Nigerian smuggling into Ghana</div></div>
+      <div class="stat-card blue"><div class="stat-label">Tema Port Containers</div><div class="stat-value">1.67M</div><div class="stat-meta">Processed in 2024 (GPHA)</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Flagged Smuggling Corridors - Embedded in AI Engine
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Corridor</th><th>Risk Weight</th><th>Pattern</th><th>Key HS Codes</th><th>ML Penalty</th><th>Data Source</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="mono">GH -> CN -> AE</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-bar"><div class="risk-fill" style="width:72%;background:var(--red)"></div></div>0.72</div></td>
+              <td>Dubai triangulation - goods re-invoiced in UAE to lower declared value</td>
+              <td>85, 84, 87</td>
+              <td style="color:var(--red);font-weight:700">+21.6 pts</td>
+              <td style="font-size:10px;color:var(--ink-3)">GRA / World Bank 2023</td>
+            </tr>
+            <tr>
+              <td class="mono">GH -> NG -> CN</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-bar"><div class="risk-fill" style="width:65%;background:var(--red)"></div></div>0.65</div></td>
+              <td>Nigeria re-export under-invoicing - avoids direct origin tracing</td>
+              <td>27, 39</td>
+              <td style="color:var(--red);font-weight:700">+19.5 pts</td>
+              <td style="font-size:10px;color:var(--ink-3)">GRA Customs Division</td>
+            </tr>
+            <tr>
+              <td class="mono">GH -> BJ -> EU</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-bar"><div class="risk-fill" style="width:58%;background:var(--amber)"></div></div>0.58</div></td>
+              <td>Benin transit mis-classification - agro exports mislabelled</td>
+              <td>61, 62</td>
+              <td style="color:var(--amber);font-weight:700">+17.4 pts</td>
+              <td style="font-size:10px;color:var(--ink-3)">ECOWAS Trade Review 2022</td>
+            </tr>
+            <tr>
+              <td class="mono">GH -> TG -> FR</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-bar"><div class="risk-fill" style="width:50%;background:var(--amber)"></div></div>0.50</div></td>
+              <td>Togo re-export channel - informal border trading at Aflao</td>
+              <td>30, 71</td>
+              <td style="color:var(--amber);font-weight:700">+15.0 pts</td>
+              <td style="font-size:10px;color:var(--ink-3)">GRA Aflao Interception 2026</td>
+            </tr>
+            <tr>
+              <td class="mono">GH -> CI -> US</td>
+              <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-bar"><div class="risk-fill" style="width:44%;background:var(--amber)"></div></div>0.44</div></td>
+              <td>Ivory Coast certificate fraud - precious metals mis-origin</td>
+              <td>71</td>
+              <td style="color:var(--amber);font-weight:700">+13.2 pts</td>
+              <td style="font-size:10px;color:var(--ink-3)">Minerals Commission Ghana</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==== LABOUR FORECASTER ==== -->
+  <div class="panel" id="panel-labour">
+    <div class="section-hd">
+      <h2>National Labour Market Forecaster</h2>
+      <p>Ghana GSS 2023 baseline / calls <code style="background:var(--surface);padding:1px 5px;border-radius:3px;font-size:11px">POST /api/labour/forecast</code></p>
+    </div>
+
+    <div class="callout">
+      <strong>Baseline data:</strong> Ghana's total labour force is 13.9M (GSS AHIES Q3 2023). 
+      Agriculture employs 35.4%, services 46.9%, industry 17.7%. 80.1% of workers are in the informal sector. 
+      GDP growth forecast: 4.0% (2025), 4.8% (2026). Ghana digitisation index estimated at 0.38 
+      based on mobile penetration (66%), internet access (53%), and e-government adoption.
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Forecast Parameters
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-end;flex-wrap:wrap">
+        <div class="form-group">
+          <label class="form-label">GDP Growth Rate (%)</label>
+          <span class="form-hint">IMF forecast: 4.8% (2026)</span>
+          <input type="number" id="l-gdp" value="4.8" step="0.1" min="0" max="20" style="width:150px"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Digitisation Index (0-1)</label>
+          <span class="form-hint">Ghana 2024 estimate: 0.38</span>
+          <input type="number" id="l-digit" value="0.38" step="0.01" min="0" max="1" style="width:150px"/>
+        </div>
+        <button class="btn btn-primary" onclick="runLabour()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          Run National Forecast
+        </button>
+      </div>
+    </div>
+
+    <div class="forecast-grid" id="forecast-grid"></div>
+  </div>
+
+  <div class="panel" id="panel-skills">
+    <div class="section-hd">
+      <h2>National Skills Gap Analysis</h2>
+      <p>Priority reskilling needs and emerging roles by sector - 36-month horizon</p>
+    </div>
+    <div id="skills-content"></div>
+  </div>
+
+  
+  <div class="panel" id="panel-api">
+    <div class="section-hd">
+      <h2>API Reference</h2>
+      <p>FastAPI backend - all endpoints, schemas, and example calls</p>
+    </div>
+
+    <div class="info-row">
+      <div class="info-pill"><div class="info-pill-lbl">Base URL</div><div class="info-pill-val mono">http://localhost:8000</div></div>
+      <div class="info-pill"><div class="info-pill-lbl">Docs UI</div><div class="info-pill-val mono">/docs (Swagger)</div></div>
+      <div class="info-pill"><div class="info-pill-lbl">Alt Docs</div><div class="info-pill-val mono">/redoc</div></div>
+      <div class="info-pill"><div class="info-pill-lbl">Auth</div><div class="info-pill-val">None (add JWT in prod)</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Fraud Detection Endpoints
+        </div>
+        <table style="width:100%;font-size:11.5px;margin-bottom:12px">
+          <tr><td style="padding:5px 0"><span class="badge low" style="font-size:9px">POST</span></td><td style="font-weight:600;font-family:monospace">/api/fraud/score</td><td style="color:var(--ink-3)">Score single declaration</td></tr>
+          <tr><td style="padding:5px 0"><span class="badge low" style="font-size:9px">POST</span></td><td style="font-weight:600;font-family:monospace">/api/fraud/batch</td><td style="color:var(--ink-3)">Score up to 500 at once</td></tr>
+          <tr><td style="padding:5px 0"><span class="badge moderate" style="font-size:9px">GET</span></td><td style="font-weight:600;font-family:monospace">/api/fraud/routes</td><td style="color:var(--ink-3)">List smuggling corridors</td></tr>
+        </table>
+        <div class="code"><span class="comment"># Score a declaration</span>
+curl -X POST http://localhost:8000/api/fraud/score \
+  -H <span class="str">"Content-Type: application/json"</span> \
+  -d '<span class="str">{
+  "declaration_id": "DEC-2025-04471",
+  "declared_value_usd": 8500,
+  "weight_kg": 2200,
+  "hs_code": "85",
+  "route": ["GH","CN","AE"],
+  "importer_age_days": 45,
+  "duty_rate": 0.15,
+  "value_deviation_ratio": 0.25
+}'</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          Labour Forecasting Endpoints
+        </div>
+        <table style="width:100%;font-size:11.5px;margin-bottom:12px">
+          <tr><td style="padding:5px 0"><span class="badge low" style="font-size:9px">POST</span></td><td style="font-weight:600;font-family:monospace">/api/labour/forecast</td><td style="color:var(--ink-3)">Run national forecast</td></tr>
+          <tr><td style="padding:5px 0"><span class="badge moderate" style="font-size:9px">GET</span></td><td style="font-weight:600;font-family:monospace">/api/labour/sectors</td><td style="color:var(--ink-3)">Sector profiles + baseline</td></tr>
+          <tr><td style="padding:5px 0"><span class="badge moderate" style="font-size:9px">GET</span></td><td style="font-weight:600;font-family:monospace">/api/labour/snapshot</td><td style="color:var(--ink-3)">Ghana 2023 GSS baseline</td></tr>
+        </table>
+        <div class="code"><span class="comment"># Run national forecast (Ghana 2023 baseline)</span>
+curl -X POST http://localhost:8000/api/labour/forecast \
+  -H <span class="str">"Content-Type: application/json"</span> \
+  -d '<span class="str">{
+  "gdp_growth_rate": 0.048,
+  "digitisation_index": 0.38
+}'</span>
+
+<span class="comment"># Custom sector employment</span>
+curl http://localhost:8000/api/labour/snapshot</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-settings">
+    <div class="section-hd">
+      <h2>Account Settings</h2>
+      <p>Manage your verified EconShield access and security preferences</p>
+    </div>
+
+    <div class="settings-grid">
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Verified Profile
+        </div>
+        <div class="profile-list" id="profile-list">
+          <div class="profile-row"><span>Name</span><strong id="profile-name">-</strong></div>
+          <div class="profile-row"><span>Email</span><strong id="profile-email">-</strong></div>
+          <div class="profile-row"><span>Ghana Card</span><strong id="profile-card">-</strong></div>
+          <div class="profile-row"><span>Status</span><strong id="profile-status">-</strong></div>
+          <div class="profile-row"><span>Card Expiry</span><strong id="profile-expiry">-</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Change Password
+        </div>
+        <form id="password-form" novalidate>
+          <div class="form-group" style="margin-bottom:12px">
+            <label class="form-label" for="s-current">Current Password</label>
+            <input type="password" id="s-current" autocomplete="current-password" required/>
+          </div>
+          <div class="form-group" style="margin-bottom:12px">
+            <label class="form-label" for="s-new">New Password</label>
+            <input type="password" id="s-new" autocomplete="new-password" placeholder="At least 8 characters" required/>
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label" for="s-confirm">Confirm New Password</label>
+            <input type="password" id="s-confirm" autocomplete="new-password" required/>
+          </div>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+          <div class="auth-status" id="password-status"></div>
+        </form>
+      </div>
+
+      <div class="card danger-card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          Delete Account
+        </div>
+        <p class="danger-copy">This removes your EconShield login and verified profile from the database. You will need to register again with a Ghana Card to regain access.</p>
+        <form id="delete-form" novalidate>
+          <div class="form-group" style="margin-bottom:14px">
+            <label class="form-label" for="s-delete-password">Confirm Password</label>
+            <input type="password" id="s-delete-password" autocomplete="current-password" required/>
+          </div>
+          <button type="submit" class="btn btn-danger">Delete My Account</button>
+          <div class="auth-status" id="delete-status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==== REGISTER ==== -->
+  <div class="panel active" id="panel-register">
+    <div class="section-hd">
+      <h2>Create Account</h2>
+      <p>Register with your verified Ghana Card profile.</p>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="card auth-card auth-card-wide">
+        <div class="auth-pane auth-form-pane">
+          <div class="card-title auth-title-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            New User Registration
+          </div>
+
+          <div class="auth-kicker">Secure onboarding</div>
+          <div class="auth-copy">Create your EconShield account with Ghana Card verification.</div>
+
+          <form id="register-form" class="auth-form" novalidate>
+            <div class="form-grid auth-form-grid">
+              <div class="form-group auth-field">
+                <label class="form-label" for="r-fullname">Full Name</label>
+                <input type="text" id="r-fullname" placeholder="Kofi Mensah" autocomplete="name" required/>
+                <span class="field-err" id="err-fullname"></span>
+              </div>
+              <div class="form-group auth-field">
+                <label class="form-label" for="r-email">Email Address</label>
+                <input type="email" id="r-email" placeholder="kofi@example.com" autocomplete="email" required/>
+                <span class="field-err" id="err-email"></span>
+              </div>
+              <div class="form-group auth-field">
+                <label class="form-label" for="r-password">Password</label>
+                <input type="password" id="r-password" placeholder="Min. 8 characters" autocomplete="new-password" required/>
+                <span class="field-err" id="err-password"></span>
+              </div>
+              <div class="form-group auth-field">
+                <label class="form-label" for="r-confirm">Confirm Password</label>
+                <input type="password" id="r-confirm" placeholder="Repeat password" autocomplete="new-password" required/>
+                <span class="field-err" id="err-confirm"></span>
+              </div>
+            </div>
+
+            <div class="auth-subsection">
+              <div class="auth-subtitle">Identity verification</div>
+
+              <div class="upload-grid">
+                <div class="upload-zone" id="zone-front" onclick="document.getElementById('r-front').click()">
+                  <input type="file" id="r-front" accept="image/*" style="display:none" onchange="previewUpload('front', this)"/>
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </div>
+                  <div class="upload-label">Ghana Card - Front</div>
+                  <img class="upload-preview" id="preview-front" src="" alt=""/>
+                </div>
+
+                <div class="upload-zone" id="zone-back" onclick="document.getElementById('r-back').click()">
+                  <input type="file" id="r-back" accept="image/*" style="display:none" onchange="previewUpload('back', this)"/>
+                  <div class="upload-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+                  </div>
+                  <div class="upload-label">Ghana Card - Back</div>
+                  <img class="upload-preview" id="preview-back" src="" alt=""/>
+                </div>
+              </div>
+              <div class="field-err" id="err-images" style="margin-top:6px"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit" id="reg-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Verify Identity &amp; Register
+            </button>
+          </form>
+
+          <div class="auth-status" id="reg-status"></div>
+
+          <div class="auth-switch-copy">
+            Already have an account?
+            <button class="link-btn" onclick="navToLogin()">Sign in</button>
+          </div>
+        </div>
+
+        <aside class="auth-pane auth-showcase">
+          <div class="auth-showcase-badge">Trusted access</div>
+          <h3>Verified access for the EconShield workspace.</h3>
+          <p>Secure entry to revenue intelligence, fraud monitoring, and labour forecasting tools.</p>
+
+          <div class="auth-feature-list">
+            <div class="auth-feature-item">
+              <strong>MRZ verification</strong>
+              <span>Ghana Card-backed identity checks.</span>
+            </div>
+            <div class="auth-feature-item">
+              <strong>Private processing</strong>
+              <span>Verification files are handled only during registration.</span>
+            </div>
+            <div class="auth-feature-item">
+              <strong>Fast approval path</strong>
+              <span>Register and continue into the workspace.</span>
+            </div>
+          </div>
+
+          <div class="auth-metrics">
+            <div class="auth-metric-card">
+              <span>Verification</span>
+              <strong>Ghana Card</strong>
+            </div>
+            <div class="auth-metric-card">
+              <span>Access</span>
+              <strong>Workspace</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==== LOGIN ==== -->
+  <div class="panel" id="panel-login">
+    <div class="section-hd">
+      <h2>Sign In</h2>
+      <p>Access the EconShield platform with your verified account</p>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="card auth-card auth-card-compact">
+        <div class="auth-pane auth-form-pane">
+          <div class="card-title auth-title-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Sign In to EconShield
+          </div>
+
+          <div class="auth-kicker">Welcome back</div>
+          <div class="auth-copy">Sign in with your verified account to access the command dashboard and intelligence modules.</div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="form-group auth-field auth-field-single">
+              <label class="form-label" for="l-email">Email Address</label>
+              <input type="email" id="l-email" placeholder="kofi@example.com" autocomplete="email" required/>
+              <span class="field-err" id="err-l-email"></span>
+            </div>
+            <div class="form-group auth-field auth-field-single">
+              <label class="form-label" for="l-password">Password</label>
+              <input type="password" id="l-password" placeholder="Your password" autocomplete="current-password" required/>
+              <span class="field-err" id="err-l-password"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit" id="login-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-status" id="login-status"></div>
+
+          <div class="auth-switch-copy">
+            Don't have an account?
+            <button class="link-btn" onclick="navToRegister()">Register with Ghana Card</button>
+          </div>
+        </div>
+
+        <aside class="auth-pane auth-showcase auth-showcase-login">
+          <div class="auth-showcase-badge">Secure session</div>
+          <h3>Access your verified workspace.</h3>
+          <p>Continue into the fraud scanner, live alerts, smuggling route intelligence, and labour forecasting suite.</p>
+          <div class="auth-feature-list compact">
+            <div class="auth-feature-item">
+              <strong>Protected access</strong>
+              <span>JWT-based sign-in flow tied to your verified account.</span>
+            </div>
+            <div class="auth-feature-item">
+              <strong>Live intelligence</strong>
+              <span>Open the real-time dashboard once your session is confirmed.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- Loading overlay -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-box">
+    <div class="spinner"></div>
+    <div style="font-size:13px;font-weight:600;color:var(--ink)" id="loader-msg">Running AI Analysis...</div>
+    <div style="font-size:11px;color:var(--ink-3);margin-top:3px">Calling Python backend</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

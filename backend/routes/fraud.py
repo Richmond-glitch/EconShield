@@ -1,23 +1,23 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
-from typing import Optional
-from models.fraud_detector import get_detector
+
+from models.fraud_detector import SMUGGLING_ROUTES, get_detector
 
 router = APIRouter()
 
 class DeclarationIn(BaseModel):
-    declaration_id: str = Field(..., example="DEC-2025-04471")
+    declaration_id: str = Field(..., json_schema_extra={"example": "DEC-2025-04471"})
     declared_value_usd: float = Field(..., gt=0)
     weight_kg: float = Field(..., gt=0)
-    hs_code: str = Field(..., example="85")
+    hs_code: str = Field(..., json_schema_extra={"example": "85"})
     route: list[str] = Field(default=[])
-    importer_age_days: Optional[int] = Field(default=365)
-    duty_rate: Optional[float] = Field(default=0.15)
-    value_deviation_ratio: Optional[float] = Field(default=1.0)
-    num_line_items: Optional[int] = Field(default=1)
-    transit_countries: Optional[int] = Field(default=0)
-    days_in_transit: Optional[int] = Field(default=5)
-    importer_tx_count: Optional[int] = Field(default=10)
+    importer_age_days: int | None = Field(default=365)
+    duty_rate: float | None = Field(default=0.15)
+    value_deviation_ratio: float | None = Field(default=1.0)
+    num_line_items: int | None = Field(default=1)
+    transit_countries: int | None = Field(default=0)
+    days_in_transit: int | None = Field(default=5)
+    importer_tx_count: int | None = Field(default=10)
 
 class FraudAlertOut(BaseModel):
     declaration_id: str
@@ -63,10 +63,9 @@ def batch_score(declarations: list[DeclarationIn]):
 
 @router.get("/routes")
 def get_risk_routes():
-    from models.fraud_detector import SMUGGLING_ROUTES
     return [
         {
-            "countries": sorted(list(countries)),
+            "countries": sorted(countries),
             "risk_weight": round(weight, 2),
             "pattern_description": description,
         }
