@@ -1574,3 +1574,8 @@ body.auth-locked .callout {
     font-size: 26px;
   }
 }
+
+/* Hide Register/Login nav items when user is authenticated */
+body:not(.auth-locked) .auth-only-nav {
+  display: none !important;
+}
